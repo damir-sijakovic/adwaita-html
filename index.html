@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adwaita for HTML</title>
+<link rel="stylesheet" href="adwaita.css">
+<link rel="stylesheet" href="icons.css">
+<script src="adwaita.js" defer></script>
+<style>
+  body { min-height: 100vh; padding: 32px 16px; background: color-mix(in srgb, var(--window-bg-color) 80%, var(--accent-bg-color)); }
+  .demo-window { max-width: 1000px; height: 720px; margin: 0 auto; }
+  .gallery { padding: 24px; display: grid; gap: 24px; }
+  .gallery section { display: flex; flex-direction: column; gap: 12px; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatches button { width: 28px; height: 28px; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; background: var(--c) !important; }
+  .swatches button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--window-bg-color), 0 0 0 4px var(--c); }
+  .page { display: none; } .page.active { display: block; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .card-grid .card { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+  @media (max-width: 700px) {
+    body { padding: 0; }
+    .demo-window { height: 100vh; border-radius: 0; }
+    .split-view > .sidebar-pane { display: none; }
+  }
+</style>
+</head>
+<body class="adw">
+
+<div class="window demo-window" data-follow-focus>
+  <div class="split-view">
+    <!-- Sidebar -->
+    <aside class="sidebar-pane">
+      <header class="headerbar">
+        <div class="start"><button class="icon" aria-label="Search"><i class="adw-icon icon-edit-find"></i></button></div>
+        <div class="title"><span class="t">Adwaita</span></div>
+        <div class="end"><button class="icon" aria-label="Main menu" popovertarget="mainmenu"><i class="adw-icon icon-open-menu"></i></button></div>
+      </header>
+      <nav class="navigation-sidebar" id="nav">
+        <a href="#widgets" aria-current="page"><i class="adw-icon icon-view-grid"></i>Widgets</a>
+        <a href="#prefs"><i class="adw-icon icon-emblem-system"></i>Preferences</a>
+        <a href="#appearance"><i class="adw-icon icon-preferences-desktop-appearance"></i>Appearance</a>
+        <a href="#empty"><i class="adw-icon icon-folder"></i>Status page</a>
+        <div class="sidebar-heading">Devices</div>
+        <a href="#prefs"><i class="adw-icon icon-network-wireless"></i>Wi‑Fi</a>
+        <a href="#prefs"><i class="adw-icon icon-bluetooth"></i>Bluetooth</a>
+        <a href="#prefs"><i class="adw-icon icon-audio-volume-high"></i>Sound</a>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="content-pane">
+      <header class="headerbar">
+        <div class="start"></div>
+        <div class="title"><span class="t" id="page-title">Widgets</span></div>
+        <div class="end">
+          <div class="window-controls">
+            <button aria-label="Minimize"><i class="adw-icon icon-window-minimize"></i></button>
+            <button aria-label="Maximize"><i class="adw-icon icon-window-maximize"></i></button>
+            <button aria-label="Close"><i class="adw-icon icon-window-close"></i></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- WIDGETS -->
+        <div class="page active" id="widgets">
+          <div class="banner">Banners show important messages at the top of a view <button class="suggested-action">Action</button></div>
+          <div class="gallery">
+            <section>
+              <h2 class="heading">Buttons</h2>
+              <div class="hbox wrap">
+                <button>Regular</button>
+                <button class="suggested-action">Suggested</button>
+                <button class="destructive-action">Destructive</button>
+                <button class="flat">Flat</button>
+                <button class="icon" aria-label="Add"><i class="adw-icon icon-list-add"></i></button>
+                <button class="circular" aria-label="Delete"><i class="adw-icon icon-user-trash"></i></button>
+                <button data-toggle aria-pressed="false">Toggle</button>
+                <button disabled>Disabled</button>
+              </div>
+              <div class="hbox wrap">
+                <button class="pill suggested-action">Pill Button</button>
+                <button class="pill">Pill</button>
+                <div class="linked">
+                  <button class="icon" aria-label="Back"><i class="adw-icon icon-go-previous"></i></button>
+                  <button class="icon" aria-label="Forward"><i class="adw-icon icon-go-next"></i></button>
+                </div>
+                <div class="toggle-group">
+                  <button aria-pressed="true"><i class="adw-icon icon-view-grid"></i>Grid</button>
+                  <button aria-pressed="false"><i class="adw-icon icon-view-list"></i>List</button>
+                </div>
+                <button class="tooltip" data-tooltip="I'm a tooltip">Hover me</button>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="heading">Entries</h2>
+              <div class="hbox wrap">
+                <input type="text" placeholder="Text entry" value="Čšžđć Text">
+                <label class="entry"><i class="adw-icon icon-edit-find"></i><input type="search" placeholder="Search…"></label>
+                <input type="text" class="error" value="Invalid value">
+                <select><option>Drop‑down</option><option>Option 2</option></select>
+                <div class="linked"><input type="text" placeholder="Linked"><button>Go</button></div>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="heading">Selection controls</h2>
+              <div class="hbox wrap gap-18">
+                <label class="check-label"><input type="checkbox" checked> Check</label>
+                <label class="check-label"><input type="checkbox"> Unchecked</label>
+                <label class="check-label"><input type="checkbox" id="ind"> Mixed</label>
+                <label class="check-label"><input type="radio" name="r" checked> Radio</label>
+                <label class="check-label"><input type="radio" name="r"> Radio</label>
+                <input type="checkbox" class="switch" checked aria-label="Switch on">
+                <input type="checkbox" class="switch" aria-label="Switch off">
+              </div>
+            </section>
+
+            <section>
+              <h2 class="heading">Progress</h2>
+              <input type="range" value="40" aria-label="Slider">
+              <progress value="65" max="100"></progress>
+              <div class="hbox gap-12"><span class="spinner"></span><span class="spinner large"></span>
+                <span class="badge">3</span><span class="badge accent">New</span><span class="badge success">OK</span><span class="badge warning">Warn</span><span class="badge error">Error</span>
+                <span class="avatar">DS</span><span class="avatar c2">AB</span><span class="avatar c3">GN</span><span class="avatar c4">ME</span>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="heading">Cards</h2>
+              <div class="card-grid">
+                <div class="card activatable" tabindex="0"><span class="title-4">Card</span><span class="dim-label">Activatable card</span></div>
+                <div class="card"><span class="title-4">Plain card</span><span class="dim-label">.card</span></div>
+                <div class="card"><span class="title-1">20pt</span><span class="caption">.title-1</span></div>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="heading">Dialogs &amp; toasts</h2>
+              <div class="hbox wrap">
+                <button onclick="document.getElementById('alert').showModal()">Alert dialog</button>
+                <button onclick="Adw.toast('File moved to trash', {button:'Undo', onClick(){ Adw.toast('Restored') }})">Show toast</button>
+                <button popovertarget="mainmenu">Popover menu</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- PREFERENCES -->
+        <div class="page" id="prefs">
+          <div class="preferences-page">
+            <div class="preferences-group">
+              <header><div><span class="heading">Network</span><span class="description">Wireless and wired connections</span></div></header>
+              <div class="boxed-list">
+                <label class="row">
+                  <span class="labels"><span class="title">Wi‑Fi</span><span class="subtitle">Connected to Home</span></span>
+                  <span class="suffix"><input type="checkbox" class="switch" checked></span>
+                </label>
+                <a class="row activatable" href="#prefs">
+                  <span class="prefix"><i class="adw-icon icon-network-wireless"></i></span>
+                  <span class="labels"><span class="title">Saved networks</span></span>
+                  <span class="suffix"><i class="adw-icon icon-go-next arrow"></i></span>
+                </a>
+                <div class="row property">
+                  <span class="labels"><span class="title">IP Address</span><span class="subtitle monospace">192.168.1.24</span></span>
+                  <span class="suffix"><button class="flat icon" aria-label="Copy" onclick="Adw.toast('Copied')"><i class="adw-icon icon-edit-copy"></i></button></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preferences-group">
+              <header><div><span class="heading">Account</span></div><button class="flat"><i class="adw-icon icon-list-add"></i>Add</button></header>
+              <div class="boxed-list">
+                <label class="row entry-row"><span class="labels"><span class="title">Full name</span></span><input type="text" value="Damir"></label>
+                <label class="row entry-row"><span class="labels"><span class="title">Email</span></span><input type="email" placeholder="you@example.com"></label>
+                <details class="expander-row">
+                  <summary class="row">
+                    <span class="labels"><span class="title">Advanced</span><span class="subtitle">Expander row</span></span>
+                    <span class="suffix"><i class="adw-icon icon-pan-down expander-arrow"></i></span>
+                  </summary>
+                  <label class="row"><span class="labels"><span class="title">Automatic login</span></span><span class="suffix"><input type="checkbox" class="switch"></span></label>
+                  <label class="row"><span class="labels"><span class="title">Remember me</span></span><span class="suffix"><input type="checkbox" checked></span></label>
+                </details>
+                <div class="row">
+                  <span class="labels"><span class="title">Language</span></span>
+                  <span class="suffix"><select><option>English</option><option>Hrvatski</option><option>Deutsch</option></select></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preferences-group">
+              <div class="boxed-list">
+                <a class="row activatable" href="#prefs" onclick="document.getElementById('alert').showModal();return false">
+                  <span class="labels"><span class="title error">Remove account…</span></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPEARANCE -->
+        <div class="page" id="appearance">
+          <div class="preferences-page">
+            <div class="preferences-group">
+              <header><div><span class="heading">Style</span></div></header>
+              <div class="toggle-group" id="theme-group" style="align-self:flex-start">
+                <button data-theme-set="system" aria-pressed="true">System</button>
+                <button data-theme-set="light" aria-pressed="false">Light</button>
+                <button data-theme-set="dark" aria-pressed="false">Dark</button>
+              </div>
+            </div>
+            <div class="preferences-group">
+              <header><div><span class="heading">Accent color</span><span class="description">GNOME 47 accent palette</span></div></header>
+              <div class="card" style="padding:18px"><div class="swatches" id="accents"></div></div>
+            </div>
+            <div class="preferences-group">
+              <header><div><span class="heading">Palette</span><span class="description">From libadwaita base.css</span></div></header>
+              <div class="card" style="padding:18px"><div class="swatches" id="palette"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATUS PAGE -->
+        <div class="page" id="empty">
+          <div class="status-page" style="min-height:100%">
+            <i class="adw-icon icon-folder status-icon"></i>
+            <h1 class="title-1">No Files</h1>
+            <p>This folder is empty. Drag files here or create a new one.</p>
+            <button class="pill suggested-action" onclick="Adw.toast('Folder created')">New Folder</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Popover menu (native popover API) -->
+<div popover id="mainmenu" class="popover menu">
+  <button onclick="location.hash='#appearance'; mainmenu.hidePopover()">Preferences<span class="accel">Ctrl+,</span></button>
+  <button>Keyboard Shortcuts<span class="accel">Ctrl+?</span></button>
+  <hr>
+  <button onclick="mainmenu.hidePopover(); about.showModal()">About Adwaita</button>
+</div>
+
+<!-- Alert dialog -->
+<dialog class="alert-dialog" id="alert">
+  <div class="message-area">
+    <h2 class="heading-l">Remove Account?</h2>
+    <p style="margin:0">All data associated with this account will be permanently deleted.</p>
+  </div>
+  <form method="dialog" class="response-area">
+    <button>Cancel</button>
+    <button class="destructive-action" onclick="Adw.toast('Account removed')">Remove</button>
+  </form>
+</dialog>
+
+<!-- About dialog -->
+<dialog class="adw-dialog" id="about" style="width:360px">
+  <header class="headerbar flat"><div class="start"></div><div class="end"><form method="dialog"><button class="circular" aria-label="Close"><i class="adw-icon icon-window-close"></i></button></form></div></header>
+  <div class="status-page" style="padding-top:0">
+    <span class="avatar large">A</span>
+    <h1 class="title-1">Adwaita HTML</h1>
+    <p class="dim-label">libadwaita 1.5 look for the web</p>
+    <span class="badge accent">1.0</span>
+  </div>
+</dialog>
+
+<script>
+  document.getElementById('ind').indeterminate = true;
+
+  // routing between sidebar pages
+  const route = () => {
+    const id = (location.hash || '#widgets').slice(1);
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+    const a = document.querySelector(`#nav a[href="#${id}"]`);
+    document.querySelectorAll('#nav a').forEach(x => x.toggleAttribute('aria-current', x === a));
+    document.getElementById('page-title').textContent = a ? a.textContent.trim() : 'Widgets';
+  };
+  addEventListener('hashchange', route); route();
+
+  // theme
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => Adw.setTheme(b.dataset.themeSet)));
+  addEventListener('DOMContentLoaded', () => {
+    const t = document.documentElement.dataset.theme || 'system';
+    document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeSet === t));
+  });
+
+  // accents
+  const accents = {blue:'#3584e4',teal:'#2190a4',green:'#3a944a',yellow:'#c88800',orange:'#ed5b00',red:'#e62d42',pink:'#d56199',purple:'#9141ac',slate:'#6f8396'};
+  const box = document.getElementById('accents');
+  for (const [name, c] of Object.entries(accents)) {
+    const b = document.createElement('button'); b.style.setProperty('--c', c); b.title = name; b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', (document.documentElement.dataset.accent || 'blue') === name);
+    b.onclick = () => { Adw.setAccent(name); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    box.append(b);
+  }
+  const pal = document.getElementById('palette');
+  for (const n of ['blue','green','yellow','orange','red','purple','brown','light','dark']) for (let i=1;i<=5;i++) {
+    const s = document.createElement('button'); s.style.setProperty('--c', `var(--${n}-${i})`); s.title = `${n}_${i}`; s.setAttribute('aria-label', `${n}_${i}`);
+    s.onclick = () => { navigator.clipboard?.writeText(getComputedStyle(document.documentElement).getPropertyValue(`--${n}-${i}`).trim()); Adw.toast(`Copied ${n}_${i}`); };
+    pal.append(s);
+  }
+</script>
+</body>
+</html>
